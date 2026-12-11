@@ -1,578 +1,371 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Taming Physics - Professional physics tutoring for IIT-JEE, NEET, and Class 11-12 students">
-    
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
-    
-    <!-- Bootstrap 5 -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    
-    <!-- Swiper -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
-    
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    
-    <style>
-        :root {
-            --primary-color: #2c3e50;
-            --secondary-color: #3498db;
-            --accent-color: #e74c3c;
-            --light-color: #ecf0f1;
-            --dark-color: #2c3e50;
-            --success-color: #2ecc71;
-        }
-        
-        body {
-            font-family: 'Roboto', sans-serif;
-            color: #333;
-            line-height: 1.6;
-        }
-        
-        h1, h2, h3, h4, h5, h6 {
-            font-family: 'Poppins', sans-serif;
-            font-weight: 600;
-        }
-        
-        .navbar {
-            background-color: var(--primary-color) !important;
-            padding: 15px 0;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-        
-        .navbar-brand {
-            font-family: 'Poppins', sans-serif;
-            font-weight: 700;
-            font-size: 1.8rem;
-            color: white !important;
-        }
-        
-        .navbar-nav .nav-link {
-            color: rgba(255,255,255,0.85) !important;
-            font-weight: 500;
-            margin: 0 10px;
-            transition: color 0.3s;
-        }
-        
-        .navbar-nav .nav-link:hover {
-            color: white !important;
-        }
-        
-        .hero-section {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
-            color: white;
-            padding: 100px 0;
-            text-align: center;
-        }
-        
-        .hero-section h1 {
-            font-size: 3.5rem;
-            margin-bottom: 20px;
-            font-weight: 700;
-        }
-        
-        .hero-section p {
-            font-size: 1.2rem;
-            max-width: 700px;
-            margin: 0 auto 30px;
-        }
-        
-        .btn-primary {
-            background-color: var(--accent-color);
-            border: none;
-            padding: 12px 30px;
-            font-weight: 600;
-            transition: all 0.3s;
-        }
-        
-        .btn-primary:hover {
-            background-color: #c0392b;
-            transform: translateY(-2px);
-        }
-        
-        .section-title {
-            text-align: center;
-            margin-bottom: 50px;
-            position: relative;
-        }
-        
-        .section-title:after {
-            content: '';
-            display: block;
-            width: 80px;
-            height: 4px;
-            background: var(--secondary-color);
-            margin: 15px auto;
-        }
-        
-        .feature-card {
-            background: white;
-            border-radius: 10px;
-            padding: 30px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-            transition: transform 0.3s;
-            height: 100%;
-            text-align: center;
-        }
-        
-        .feature-card:hover {
-            transform: translateY(-10px);
-        }
-        
-        .feature-icon {
-            font-size: 3rem;
-            color: var(--secondary-color);
-            margin-bottom: 20px;
-        }
-        
-        .profile-section {
-            background-color: #f8f9fa;
-            padding: 80px 0;
-        }
-        
-        .profile-img {
-            border-radius: 50%;
-            width: 260px;
-            height: 260px;
-            object-fit: cover;
-            border: 5px solid white;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-        }
-        
-        .offerings-section {
-            padding: 80px 0;
-        }
-        
-        .offering-item {
-            background: white;
-            border-left: 4px solid var(--secondary-color);
-            padding: 20px;
-            margin-bottom: 20px;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
-        }
-        
-        .role-section {
-            padding: 80px 0;
-            background-color: #f8f9fa;
-        }
-        
-        .role-card {
-            background: white;
-            border-radius: 10px;
-            padding: 30px;
-            margin-bottom: 30px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-            transition: all 0.3s;
-            border-top: 4px solid var(--secondary-color);
-        }
-        
-        .role-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-        }
-        
-        .why-choose-section {
-            padding: 80px 0;
-        }
-        
-        .reason-card {
-            background: white;
-            border-radius: 10px;
-            padding: 30px;
-            margin-bottom: 30px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-            transition: all 0.3s;
-        }
-        
-        .reason-card:hover {
-            transform: translateY(-5px);
-        }
-        
-        .contact-cards {
-            padding: 80px 0;
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
-            color: white;
-        }
-        
-        .contact-card {
-            background: rgba(255,255,255,0.1);
-            border-radius: 10px;
-            padding: 30px;
-            text-align: center;
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255,255,255,0.2);
-        }
-        
-        .social-buttons {
-            padding: 80px 0;
-            text-align: center;
-        }
-        
-        .social-button {
-            display: inline-block;
-            padding: 15px 30px;
-            margin: 10px;
-            border-radius: 50px;
-            color: white;
-            font-weight: 600;
-            text-decoration: none;
-            transition: all 0.3s;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-        }
-        
-        .social-button.youtube {
-            background: #FF0000;
-        }
-        
-        .social-button.facebook {
-            background: #3b5998;
-        }
-        
-        .social-button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
-            color: white;
-            text-decoration: none;
-        }
-        
-        footer {
-            background-color: var(--dark-color);
-            color: white;
-            padding: 40px 0;
-            text-align: center;
-        }
-        
-        .footer-links a {
-            color: rgba(255,255,255,0.7);
-            margin: 0 15px;
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-        
-        .footer-links a:hover {
-            color: white;
-        }
-        
-        .swiper {
-            width: 100%;
-            height: 300px;
-        }
-        
-        .swiper-slide {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 1.5rem;
-            font-weight: 600;
-            background: white;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-        }
-        
-        @media (max-width: 768px) {
-            .hero-section h1 {
-                font-size: 2.5rem;
-            }
-            
-            .hero-section {
-                padding: 60px 0;
-            }
-        }
-    </style>
-    
-    <title>Taming Physics - Professional Physics Tutoring</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Taming Physics offers focused physics coaching for IIT-JEE, NEET and Class 11–12 students.">
+  <title>Taming Physics | Build Strong Physics Concepts</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #101d35;
+      --blue: #2563eb;
+      --blue-dark: #1d4ed8;
+      --ink: #172033;
+      --muted: #64748b;
+      --surface: #f5f8fc;
+      --line: #e5eaf2;
+    }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body { font-family: "DM Sans", sans-serif; color: var(--ink); }
+    h1, h2, h3, h4, h5, .navbar-brand { font-family: "Manrope", sans-serif; }
+    .section-space { padding: 96px 0; }
+    .section-kicker {
+      color: var(--blue); text-transform: uppercase; letter-spacing: .14em;
+      font-size: .76rem; font-weight: 800;
+    }
+    .section-heading { font-weight: 800; letter-spacing: -.04em; }
+    .section-subtitle { color: var(--muted); max-width: 650px; }
+    .navbar {
+      background: rgba(16, 29, 53, .96);
+      backdrop-filter: blur(14px);
+      padding: 15px 0;
+      box-shadow: 0 8px 28px rgba(10, 20, 40, .12);
+    }
+    .navbar-brand { font-weight: 800; letter-spacing: -.04em; font-size: 1.35rem; }
+    .brand-mark {
+      display: inline-grid; place-items: center; width: 38px; height: 38px;
+      border-radius: 12px; background: var(--blue); margin-right: 9px;
+    }
+    .navbar .nav-link { color: rgba(255,255,255,.78); font-weight: 600; padding: .65rem .85rem !important; }
+    .navbar .nav-link:hover, .navbar .nav-link:focus { color: #fff; }
+    .btn-primary { background: var(--blue); border-color: var(--blue); font-weight: 700; }
+    .btn-primary:hover { background: var(--blue-dark); border-color: var(--blue-dark); transform: translateY(-1px); }
+    .btn-outline-light { font-weight: 700; }
+    .hero {
+      position: relative; overflow: hidden; color: white;
+      background:
+        radial-gradient(circle at 82% 22%, rgba(59,130,246,.32), transparent 28%),
+        radial-gradient(circle at 10% 90%, rgba(14,165,233,.18), transparent 30%),
+        linear-gradient(125deg, #0b1730 0%, #142c52 55%, #1d4ed8 100%);
+      padding: 112px 0 105px;
+    }
+    .hero:after {
+      content: ""; position: absolute; width: 420px; height: 420px; border: 1px solid rgba(255,255,255,.12);
+      border-radius: 50%; right: -120px; bottom: -250px; box-shadow: 0 0 0 45px rgba(255,255,255,.025), 0 0 0 90px rgba(255,255,255,.02);
+    }
+    .hero-content { position: relative; z-index: 1; }
+    .hero h1 { font-size: clamp(2.6rem, 6vw, 4.8rem); line-height: 1.08; font-weight: 800; letter-spacing: -.055em; max-width: 850px; }
+    .hero p { color: rgba(255,255,255,.78); font-size: 1.15rem; line-height: 1.8; max-width: 680px; }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(255,255,255,.2);
+      background: rgba(255,255,255,.08); color: #dbeafe; border-radius: 50px;
+      padding: 8px 14px; font-size: .85rem; font-weight: 700;
+    }
+    .hero-note { color: rgba(255,255,255,.65); font-size: .9rem; }
+    .hero-panel {
+      border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.09);
+      border-radius: 24px; padding: 28px; backdrop-filter: blur(10px);
+      box-shadow: 0 24px 70px rgba(0,0,0,.18);
+    }
+    .hero-panel-icon { width: 54px; height: 54px; display: grid; place-items: center; border-radius: 16px; background: rgba(96,165,250,.2); color: #bfdbfe; font-size: 1.5rem; }
+    .hero-stat { border-top: 1px solid rgba(255,255,255,.16); padding-top: 17px; margin-top: 17px; }
+    .hero-stat strong { display: block; font: 800 1.45rem "Manrope", sans-serif; }
+    .hero-stat span { color: rgba(255,255,255,.65); font-size: .88rem; }
+    .about-image-wrap { position: relative; max-width: 390px; margin: auto; }
+    .about-image {
+      width: 100%; aspect-ratio: 4 / 4.5; object-fit: cover; border-radius: 26px;
+      box-shadow: 0 22px 55px rgba(15,23,42,.15);
+    }
+    .image-caption {
+      position: absolute; bottom: 18px; left: 18px; right: 18px; padding: 16px 18px;
+      border-radius: 16px; color: white; background: rgba(16,29,53,.88); backdrop-filter: blur(10px);
+    }
+    .soft-section { background: var(--surface); }
+    .info-card, .course-card, .method-card, .reason-card {
+      height: 100%; background: white; border: 1px solid var(--line); border-radius: 20px;
+      padding: 28px; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+    .info-card:hover, .course-card:hover, .method-card:hover, .reason-card:hover {
+      transform: translateY(-5px); border-color: #c8d8fb; box-shadow: 0 18px 40px rgba(15,23,42,.08);
+    }
+    .icon-box {
+      display: grid; place-items: center; width: 52px; height: 52px; border-radius: 15px;
+      background: #eff6ff; color: var(--blue); font-size: 1.35rem; margin-bottom: 20px;
+    }
+    .info-card p, .course-card p, .method-card p, .reason-card p { color: var(--muted); margin-bottom: 0; line-height: 1.75; }
+    .course-card { border-top: 3px solid var(--blue); }
+    .course-card h3, .method-card h3, .reason-card h3 { font-size: 1.12rem; font-weight: 800; }
+    .course-card .icon-box { margin-bottom: 17px; }
+    .about-copy p { color: var(--muted); line-height: 1.85; }
+    .check-line { display: flex; gap: 10px; align-items: flex-start; margin: 12px 0; color: #334155; font-weight: 600; }
+    .check-line i { color: #16a34a; margin-top: 3px; }
+    .contact-section {
+      color: white; background:
+        radial-gradient(circle at 90% 0%, rgba(59,130,246,.3), transparent 30%),
+        linear-gradient(125deg, #101d35, #1e3a8a);
+    }
+    .contact-box {
+      height: 100%; border: 1px solid rgba(255,255,255,.17); border-radius: 20px;
+      background: rgba(255,255,255,.08); padding: 26px; text-align: center;
+    }
+    .contact-box i { font-size: 1.6rem; color: #bfdbfe; }
+    .contact-box p { color: rgba(255,255,255,.75); margin-bottom: 0; }
+    .social-link {
+      display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
+      border: 1px solid var(--line); border-radius: 50px; padding: 13px 20px;
+      color: var(--ink); font-weight: 700; margin: 6px; transition: .2s;
+    }
+    .social-link:hover { color: var(--blue); border-color: #bfdbfe; transform: translateY(-2px); }
+    footer { background: #0b1427; color: rgba(255,255,255,.68); padding: 32px 0; }
+    footer a { color: rgba(255,255,255,.75); text-decoration: none; margin: 0 10px; }
+    footer a:hover { color: white; }
+    @media (max-width: 991.98px) {
+      .hero { padding: 86px 0 78px; }
+      .hero-panel { max-width: 520px; }
+    }
+    @media (max-width: 575.98px) {
+      .section-space { padding: 70px 0; }
+      .hero { padding: 76px 0 68px; }
+      .hero h1 { font-size: 2.65rem; }
+    }
+  </style>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
-        <div class="container">
-            <a class="navbar-brand" href="#">
-                <i class="fas fa-atom me-2"></i>Taming Physics
-            </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" href="#home">Home</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#about">About</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#offerings">Offerings</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#why-choose">Why Choose Us</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#contact">Contact</a>
-                    </li>
-                    <li>
-                        <a class="nav-link" href="syllabus.html">syllabus</a>
-                    </li>
-                </ul>
+
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="#home">
+        <span class="brand-mark"><i class="bi bi-atom"></i></span>
+        Taming Physics
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+        aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#courses">Courses</a></li>
+          <li class="nav-item"><a class="nav-link" href="#method">Methodology</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          <li class="nav-item ms-lg-2"><a class="btn btn-primary rounded-pill px-4" href="syllabus.html">View Syllabus</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header id="home" class="hero">
+    <div class="container hero-content">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-8">
+          <span class="hero-pill mb-4"><i class="bi bi-stars"></i> Learn with clarity. Perform with confidence.</span>
+          <h1>Make Physics your <span class="text-info">strongest</span> subject.</h1>
+          <p class="mt-4 mb-4">Focused Physics coaching for IIT-JEE, NEET and Class 11–12 students. Build strong concepts, sharpen problem-solving skills and prepare with expert guidance.</p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#contact" class="btn btn-primary btn-lg rounded-pill px-4">Get in touch <i class="bi bi-arrow-right ms-2"></i></a>
+            <a href="#courses" class="btn btn-outline-light btn-lg rounded-pill px-4">Explore courses</a>
+          </div>
+          <div class="hero-note mt-4"><i class="bi bi-geo-alt me-2"></i>Gaur City Centre · Greater Noida West</div>
+        </div>
+        <div class="col-lg-4">
+          <div class="hero-panel">
+            <div class="hero-panel-icon mb-3"><i class="bi bi-mortarboard"></i></div>
+            <h2 class="h4 fw-bold">A smarter way to learn Physics</h2>
+            <p class="text-white-50 mb-0">Understand the idea behind every formula and learn how to apply it to problems.</p>
+            <div class="hero-stat"><strong>25+ years</strong><span>Faculty teaching experience</span></div>
+            <div class="hero-stat"><strong>JEE · NEET · Boards</strong><span>Preparation pathways</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- About -->
+  <section id="about" class="section-space">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-5">
+          <div class="about-image-wrap">
+            <img class="about-image"
+              src="https://img.freepik.com/free-photo/waist-up-portrait-handsome-serious-unshaven-male-keeps-hands-together-dressed-dark-blue-shirt-has-talk-with-interlocutor-stands-against-white-wall-self-confident-man-freelancer_273609-16320.jpg"
+              alt="Physics faculty member">
+            <div class="image-caption">
+              <div class="fw-bold">Experienced Physics Faculty</div>
+              <small class="text-white-50">Guidance built on classroom experience</small>
             </div>
+          </div>
         </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <section id="home" class="hero-section">
-        <div class="container">
-            <h1>Master Physics with Expert Guidance</h1>
-            <p>Taming Physics provides comprehensive tutoring for IIT-JEE, NEET, and Class 11-12 students with personalized attention and proven teaching methodologies.</p>
-            <a href="#contact" class="btn btn-primary btn-lg">Start Learning Today</a>
+        <div class="col-lg-7 about-copy">
+          <span class="section-kicker">About Taming Physics</span>
+          <h2 class="section-heading display-6 mt-2 mb-4">Strong concepts. Clear direction. Better learning.</h2>
+          <p>Led by an experienced faculty member with over 25 years of teaching experience, Taming Physics brings classroom expertise from institutions including Aakash Institute, Narayana, Sri Chaitanya, Brilliant Tutorials and FIITJEE.</p>
+          <p>Our teaching approach combines in-depth subject knowledge with structured lessons to make challenging Physics concepts easier to understand and apply.</p>
+          <p>The coaching centre is located at Gaur City Centre, while the Taming Physics YouTube channel shares learning resources and useful explanations with students online.</p>
+          <div class="row mt-4">
+            <div class="col-sm-6"><div class="check-line"><i class="bi bi-check-circle-fill"></i><span>Concept-focused teaching</span></div></div>
+            <div class="col-sm-6"><div class="check-line"><i class="bi bi-check-circle-fill"></i><span>Competitive exam preparation</span></div></div>
+            <div class="col-sm-6"><div class="check-line"><i class="bi bi-check-circle-fill"></i><span>Personalised attention</span></div></div>
+            <div class="col-sm-6"><div class="check-line"><i class="bi bi-check-circle-fill"></i><span>Online learning resources</span></div></div>
+          </div>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- About Section -->
-    <section id="about" class="profile-section">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-md-4 text-center">
-                    <img src="https://img.freepik.com/free-photo/waist-up-portrait-handsome-serious-unshaven-male-keeps-hands-together-dressed-dark-blue-shirt-has-talk-with-interlocutor-stands-against-white-wall-self-confident-man-freelancer_273609-16320.jpg" 
-                         alt="Expert Physics Tutor" class="profile-img">
-                </div>
-                <div class="col-md-8">
-                    <h2 class="section-title">About Our Expert Faculty</h2>
-                    <p>Led by an esteemed faculty with over 25 years of experience, our instructor brings extensive teaching expertise from premier institutions including Aakash Institute, Narayana, Sri Chaitanya, Brilliant Tutorials, and FIITJEE.</p>
-                    <p>With a proven track record of guiding students to success in competitive exams, our faculty combines deep subject knowledge with innovative teaching methodologies to make complex physics concepts accessible and engaging.</p>
-                    <p>Currently leading our physics coaching center at Gaur City Centre, our instructor also shares valuable insights through the popular YouTube channel "Taming Physics", reaching thousands of students worldwide.</p>
-                </div>
-            </div>
+  <!-- Courses -->
+  <section id="courses" class="section-space soft-section">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="section-kicker">What we offer</span>
+        <h2 class="section-heading display-6 mt-2">Learning programmes</h2>
+        <p class="section-subtitle mx-auto">Structured Physics learning for school students and competitive exam aspirants.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-xl-4"><article class="course-card">
+          <div class="icon-box"><i class="bi bi-award"></i></div>
+          <h3>IIT-JEE Preparation</h3><p>Cover essential Physics topics, strengthen conceptual understanding and develop the problem-solving approach required for JEE.</p>
+        </article></div>
+        <div class="col-md-6 col-xl-4"><article class="course-card">
+          <div class="icon-box"><i class="bi bi-heart-pulse"></i></div>
+          <h3>NEET Preparation</h3><p>Build a clear understanding of Physics concepts and practise applying them to medical entrance examination questions.</p>
+        </article></div>
+        <div class="col-md-6 col-xl-4"><article class="course-card">
+          <div class="icon-box"><i class="bi bi-book"></i></div>
+          <h3>Class 11 &amp; 12 Physics</h3><p>Strengthen your fundamentals with learning support aligned with CBSE and other school board curricula.</p>
+        </article></div>
+        <div class="col-md-6 col-xl-4"><article class="course-card">
+          <div class="icon-box"><i class="bi bi-person-video3"></i></div>
+          <h3>Personalised Home Tuition</h3><p>Individual learning support through one-to-one tuition, with attention to each student's learning needs.</p>
+        </article></div>
+        <div class="col-md-6 col-xl-4"><article class="course-card">
+          <div class="icon-box"><i class="bi bi-compass"></i></div>
+          <h3>Career Counselling</h3><p>Guidance to help students explore educational pathways and make informed academic choices.</p>
+        </article></div>
+        <div class="col-md-6 col-xl-4"><article class="course-card">
+          <div class="icon-box"><i class="bi bi-play-btn"></i></div>
+          <h3>Online Learning Resources</h3><p>Access video lessons, practice questions and study resources through our YouTube channel and online platforms.</p>
+        </article></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Methodology -->
+  <section id="method" class="section-space">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="section-kicker">How we teach</span>
+        <h2 class="section-heading display-6 mt-2">A method built around understanding</h2>
+        <p class="section-subtitle mx-auto">A structured approach that helps students move from understanding concepts to solving questions confidently.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6"><article class="method-card"><h3><i class="bi bi-lightbulb text-primary me-2"></i>Deep subject expertise</h3><p>Complex topics are explained in a clear, structured way to build a strong conceptual foundation.</p></article></div>
+        <div class="col-md-6"><article class="method-card"><h3><i class="bi bi-list-check text-primary me-2"></i>Structured learning</h3><p>Lessons follow a planned approach, with attention to topic priorities, learning pace and time management.</p></article></div>
+        <div class="col-md-6"><article class="method-card"><h3><i class="bi bi-person-check text-primary me-2"></i>Personalised mentorship</h3><p>Individual attention helps address students' learning gaps, strengths and areas for improvement.</p></article></div>
+        <div class="col-md-6"><article class="method-card"><h3><i class="bi bi-display text-primary me-2"></i>Modern learning tools</h3><p>Digital resources and interactive simulations support explanations and make abstract ideas easier to visualise.</p></article></div>
+        <div class="col-md-6"><article class="method-card"><h3><i class="bi bi-puzzle text-primary me-2"></i>Problem-solving practice</h3><p>Students learn to approach questions methodically and strengthen analytical and critical-thinking skills.</p></article></div>
+        <div class="col-md-6"><article class="method-card"><h3><i class="bi bi-arrow-repeat text-primary me-2"></i>Continuous improvement</h3><p>Teaching materials and practice are reviewed to remain aligned with changing exam patterns and student needs.</p></article></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why choose us -->
+  <section class="section-space soft-section">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="section-kicker">Why Taming Physics</span>
+        <h2 class="section-heading display-6 mt-2">The right support for your goals</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4"><article class="reason-card text-center">
+          <div class="icon-box mx-auto"><i class="bi bi-person-video"></i></div>
+          <h3>Experienced faculty</h3><p>Learn from a teacher with over 25 years of experience across established coaching institutes.</p>
+        </article></div>
+        <div class="col-md-4"><article class="reason-card text-center">
+          <div class="icon-box mx-auto"><i class="bi bi-lightbulb"></i></div>
+          <h3>Conceptual clarity</h3><p>Focus on understanding the principles of Physics, not simply memorising formulas.</p>
+        </article></div>
+        <div class="col-md-4"><article class="reason-card text-center">
+          <div class="icon-box mx-auto"><i class="bi bi-people"></i></div>
+          <h3>Personal attention</h3><p>Learning support designed to address individual questions and areas that need more practice.</p>
+        </article></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section-space contact-section">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="section-kicker text-info">Get in touch</span>
+        <h2 class="section-heading display-6 mt-2">Take the next step in your learning</h2>
+        <p class="text-white-50 mx-auto section-subtitle">Contact Taming Physics to enquire about classes, courses and learning support.</p>
+      </div>
+      <div class="row justify-content-center g-4">
+        <div class="col-md-5 col-lg-4"><div class="contact-box">
+          <i class="bi bi-envelope"></i><h3 class="h5 fw-bold mt-3">Email us</h3>
+          <p><a class="link-light" href="mailto:contact@tamingphysics.com">contact@tamingphysics.com</a></p>
+        </div></div>
+        <div class="col-md-5 col-lg-4"><div class="contact-box">
+          <i class="bi bi-telephone"></i><h3 class="h5 fw-bold mt-3">Call us</h3>
+          <p>+91 XXXXX XXXXX</p>
+          <small class="text-white-50">Replace with the correct contact number.</small>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Social -->
+  <section class="section-space text-center">
+    <div class="container">
+      <span class="section-kicker">Stay connected</span>
+      <h2 class="section-heading display-6 mt-2 mb-3">Learn with us online</h2>
+      <p class="section-subtitle mx-auto mb-4">Explore our online content and stay connected with Taming Physics.</p>
+      <a class="social-link" href="https://www.youtube.com/@tamingphysics" target="_blank" rel="noopener noreferrer"><i class="bi bi-youtube text-danger fs-5"></i> YouTube channel</a>
+      <a class="social-link" href="https://www.facebook.com/tamingphysics/" target="_blank" rel="noopener noreferrer"><i class="bi bi-facebook text-primary fs-5"></i> Facebook page</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+        <a class="navbar-brand text-white" href="#home"><i class="bi bi-atom me-2"></i>Taming Physics</a>
+        <div class="text-center">
+          <a href="#home">Home</a><a href="#about">About</a><a href="#courses">Courses</a><a href="#contact">Contact</a>
         </div>
-    </section>
+        <small>© <span id="year"></span> Taming Physics. All rights reserved.</small>
+      </div>
+    </div>
+  </footer>
 
-    <!-- Offerings Section -->
-    <section id="offerings" class="offerings-section">
-        <div class="container">
-            <h2 class="section-title">Our Educational Offerings</h2>
-            <div class="row">
-                <div class="col-md-6">
-                    <div class="offering-item">
-                        <h4><i class="fas fa-user-graduate me-2"></i>IIT-JEE Preparation</h4>
-                        <p>Comprehensive course designed to prepare students for the rigors of the IIT-JEE examination, covering all essential topics and fostering advanced problem-solving skills.</p>
-                    </div>
-                </div>
-                <div class="col-md-6">
-                    <div class="offering-item">
-                        <h4><i class="fas fa-stethoscope me-2"></i>NEET Preparation</h4>
-                        <p>Specialized curriculum focusing on in-depth understanding and application of Physics concepts vital for medical entrance exams.</p>
-                    </div>
-                </div>
-                <div class="col-md-6">
-                    <div class="offering-item">
-                        <h4><i class="fas fa-book me-2"></i>Class 11th & 12th Physics</h4>
-                        <p>Strengthen your foundation in Physics with courses tailored to meet the specific requirements of CBSE and other board curricula.</p>
-                    </div>
-                </div>
-                <div class="col-md-6">
-                    <div class="offering-item">
-                        <h4><i class="fas fa-user-friends me-2"></i>Personalized Home Tuition</h4>
-                        <p>One-on-one attention both at our coaching center and through home tuition, ensuring individual learning needs are addressed effectively.</p>
-                    </div>
-                </div>
-                <div class="col-md-6">
-                    <div class="offering-item">
-                        <h4><i class="fas fa-chart-line me-2"></i>Career Counseling</h4>
-                        <p>Expert guidance to help students choose the right educational path and colleges aligned with their aspirations and strengths.</p>
-                    </div>
-                </div>
-                <div class="col-md-6">
-                    <div class="offering-item">
-                        <h4><i class="fas fa-video me-2"></i>Online Learning Resources</h4>
-                        <p>Access to comprehensive video lessons, practice problems, and study materials through our YouTube channel and online platforms.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Update the copyright year automatically.
+    document.getElementById("year").textContent = new Date().getFullYear();
 
-    <!-- Teaching Methodology Section -->
-    <section class="role-section">
-        <div class="container">
-            <h2 class="section-title">Our Teaching Methodology</h2>
-            <div class="row">
-                <div class="col-lg-6">
-                    <div class="role-card">
-                        <h4>Deep Subject Expertise</h4>
-                        <p>Our instructors possess comprehensive knowledge of Physics, breaking down intricate topics into digestible lessons that build strong conceptual foundations.</p>
-                    </div>
-                </div>
-                <div class="col-lg-6">
-                    <div class="role-card">
-                        <h4>Strategic Teaching Approach</h4>
-                        <p>We employ structured methodologies that emphasize time management, personalized pacing, and strategic topic prioritization to maximize learning efficiency.</p>
-                    </div>
-                </div>
-                <div class="col-lg-6">
-                    <div class="role-card">
-                        <h4>Personalized Mentorship</h4>
-                        <p>Recognizing that each student has unique learning styles, we provide individualized attention to address specific strengths and weaknesses.</p>
-                    </div>
-                </div>
-                <div class="col-lg-6">
-                    <div class="role-card">
-                        <h4>Innovative Teaching Tools</h4>
-                        <p>We integrate modern educational technology, including interactive simulations and digital resources, to create engaging and effective learning experiences.</p>
-                    </div>
-                </div>
-                <div class="col-lg-6">
-                    <div class="role-card">
-                        <h4>Problem-Solving Focus</h4>
-                        <p>Our approach trains students to methodically break down complex problems, developing analytical and critical thinking skills essential for competitive exams.</p>
-                    </div>
-                </div>
-                <div class="col-lg-6">
-                    <div class="role-card">
-                        <h4>Continuous Improvement</h4>
-                        <p>We regularly update our teaching methods and materials to stay current with evolving exam patterns and educational best practices.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Why Choose Us Section -->
-    <section id="why-choose" class="why-choose-section">
-        <div class="container">
-            <h2 class="section-title">Why Choose Taming Physics</h2>
-            <div class="row">
-                <div class="col-md-4">
-                    <div class="reason-card text-center">
-                        <div class="feature-icon">
-                            <i class="fas fa-chalkboard-teacher"></i>
-                        </div>
-                        <h4>Experienced Faculty</h4>
-                        <p>Learn from educators with decades of experience in premier coaching institutes and a proven track record of student success.</p>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="reason-card text-center">
-                        <div class="feature-icon">
-                            <i class="fas fa-lightbulb"></i>
-                        </div>
-                        <h4>Conceptual Clarity</h4>
-                        <p>We focus on building strong fundamental understanding rather than rote learning, ensuring long-term retention and application.</p>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="reason-card text-center">
-                        <div class="feature-icon">
-                            <i class="fas fa-users"></i>
-                        </div>
-                        <h4>Personalized Approach</h4>
-                        <p>Small batch sizes and individual attention ensure that each student's unique learning needs are effectively addressed.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Cards -->
-    <section id="contact" class="contact-cards">
-        <div class="container">
-            <h2 class="section-title text-white">Get In Touch</h2>
-            <div class="row justify-content-center">
-                <div class="col-md-5 mb-4">
-                    <div class="contact-card">
-                        <i class="fas fa-envelope fa-2x mb-3"></i>
-                        <h4>Email Us</h4>
-                        <p>contact@tamingphysics.com</p>
-                    </div>
-                </div>
-                <div class="col-md-5 mb-4">
-                    <div class="contact-card">
-                        <i class="fas fa-phone fa-2x mb-3"></i>
-                        <h4>Call Us</h4>
-                        <p>+91 XXXXX XXXXX</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Social Buttons -->
-    <section class="social-buttons">
-        <div class="container">
-            <h3 class="section-title">Connect With Us</h3>
-            <a href="https://www.youtube.com/@tamingphysics" class="social-button youtube">
-                <i class="fab fa-youtube me-2"></i>YouTube Channel
-            </a>
-            <a href="https://www.facebook.com/tamingphysics/" class="social-button facebook">
-                <i class="fab fa-facebook-f me-2"></i>Facebook Page
-            </a>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-links mb-3">
-                <a href="#home">Home</a>
-                <a href="#about">About</a>
-                <a href="#offerings">Courses</a>
-                <a href="#contact">Contact</a>
-            </div>
-            <p>&copy; 2023 Taming Physics. All rights reserved.</p>
-        </div>
-    </footer>
-
-    <!-- Scripts -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-    
-    <script>
-        // Initialize Swiper
-        var swiper = new Swiper(".mySwiper", {
-            effect: "cards",
-            grabCursor: true,
-        });
-        
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                
-                const targetId = this.getAttribute('href');
-                if(targetId === '#') return;
-                
-                const targetElement = document.querySelector(targetId);
-                if(targetElement) {
-                    window.scrollTo({
-                        top: targetElement.offsetTop - 80,
-                        behavior: 'smooth'
-                    });
-                }
-            });
-        });
-    </script>
+    // Close the mobile navigation after a section link is selected.
+    document.querySelectorAll("#mainNav .nav-link").forEach(function (link) {
+      link.addEventListener("click", function () {
+        const nav = document.getElementById("mainNav");
+        if (nav.classList.contains("show")) {
+          bootstrap.Collapse.getOrCreateInstance(nav).hide();
+        }
+      });
+    });
+  </script>
 </body>
 </html>
- 
- 
- 
-
- 
- 
- 
- 
- 
-
- 
- 
- 
- 
- 
- 
- 
-
- 
- 
